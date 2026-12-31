@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 export const opening=["Happy New Year, Madam! Tonight you are in one city and your suspect is in another.","He can’t be beside you, so he hired me to prove one thing he feels. The proof is locked inside your memories.","Crack 5 clues and the final secret file opens. Only you can solve this. Ready?"];
 export const exhibits=[["👀","The First Meeting"],["🍯","The Silent Week"],["☕","Our Timeline"],["🍫","The Goodbye Ritual"],["","The Home Visit"]];
+=======
+export const opening=["Hello, Madam! I am Detective Dil-Bot.","One IT engineer is smiling at phone notifications and remembering tiny details.","All about one CA student. Will you help me investigate?"];
+export const exhibits=[["👀","The First Meeting"],["🍯","The Honeycomb Incident"],["☕","The Dates"],["🍫","The Cadbury Mystery"]];
+>>>>>>> 8ffa19c6f9f5686da9f23b6389d172012858c5b7
 export const timeline=["Our first meeting","My honeycomb Instagram instant","Our coffee date","Our movie date"];
 export const scans=[["♉ Taurus + Taurus","Two stubborn Taureans. Heaven help the TV remote."],["🩸 Same blood group","Match confirmed. Suspiciously perfect."],["💬 Similar thoughts","Same message, same second. Telepathy suspected."]];
 export const questions=[

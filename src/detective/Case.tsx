@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import {useState} from "react";import {motion} from "framer-motion";import Robot from "./Robot";import Chakli from "../components/Chakli";import Exhibit from "./Exhibit";import Films from "./Films";import Runaway from "../components/Runaway";import {useSession} from "../hooks/useSession";import {opening,exhibits,scans,questions,charges,papa} from "../config/case";import {paper,chime,bang,pop} from "../sfx";
+=======
+import {useState} from "react";import {motion} from "framer-motion";import Robot from "./Robot";import Exhibit from "./Exhibit";import Films from "./Films";import Runaway from "../components/Runaway";import {useSession} from "../hooks/useSession";import {opening,exhibits,scans,questions,charges,papa} from "../config/case";import {paper,chime,bang,pop} from "../sfx";
+>>>>>>> 8ffa19c6f9f5686da9f23b6389d172012858c5b7
 export default function Case({done}:{done:()=>void}){
  const [p,setP]=useSession("phase",0),[solved,setSolved]=useSession<number[]>("solved",[]),[open,setOpen]=useState<number|null>(null),[line,setLine]=useState(0),[seen,setSeen]=useState<number[]>([]),[q,setQ]=useState<number|null>(null),[scan,setScan]=useState(false),[found,setFound]=useState(false),[plea,setPlea]=useState(""),[films,setFilms]=useSession("films",false);
  const next=()=>{setP(p+1);setSeen([]);scrollTo(0,0)};
@@ -8,10 +12,17 @@ export default function Case({done}:{done:()=>void}){
  return <motion.section key={p} initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.45}} className={`card text-center ${p===6?"gold":""}`}>
  {p===0&&<><p className="text-sm tracking-wide text-[#82CFC3]">Confidential investigation, case no. 2027-001</p><h1>The Case of Siiya 🔎</h1><p>An unusual investigation into the suspicious case of Harshad's heart.</p><p className="text-sm my-2">Subject: Harshad Lokare. Status: Unresolved.</p>
   <Robot say={opening[line]} mood={line?"suspicious":"idle"}/>{line<2?<button onClick={()=>setLine(line+1)}>Tell me more</button>:<><button id="yes" className="main" onClick={()=>{paper();next()}}>Accept the case 🔎</button><Runaway/></>}</>}
+<<<<<<< HEAD
  {p===1&&<><h2>Investigation dashboard</h2><p className="text-sm">Evidence collected: {solved.length} of 5</p><progress className="w-full mb-3" value={solved.length} max={5}/>
   <Robot say={solved.length===5?"All exhibits secured. Excellent work, Madam!":"Current mission: open the next exhibit."} mood={solved.length===5?"party":"idle"}/>
   <div className="grid sm:grid-cols-2 gap-3 text-left">{exhibits.map(([e,t],i)=>{const got=solved.includes(i),can=got||i===0||solved.includes(i-1);return <button key={t} disabled={!can} onClick={()=>setOpen(i)} className={`!rounded-xl !text-left py-3 ${got?"!border-[#82CFC3] bg-[#82CFC3]/10":""}`}><span className="text-2xl mr-2">{got?(e||<Chakli/>):can?"📁":"🔒"}</span>Exhibit {"ABCDE"[i]}: {t}<small className="block">{got?"Evidence collected ✓":can?"Ready to investigate":"Locked"}</small></button>})}</div>
   <button className={`mt-4 ${solved.length===5?"main":""}`} onClick={next}>{solved.length===5?"Analyse our similarities":"Skip the evidence"}</button></>}
+=======
+ {p===1&&<><h2>Investigation dashboard</h2><p className="text-sm">Evidence collected: {solved.length} of 4</p><progress className="w-full mb-3" value={solved.length} max={4}/>
+  <Robot say={solved.length===4?"All exhibits secured. Excellent work, Madam!":"Current mission: open the next exhibit."} mood={solved.length===4?"party":"idle"}/>
+  <div className="grid sm:grid-cols-2 gap-3 text-left">{exhibits.map(([e,t],i)=>{const got=solved.includes(i),can=got||i===0||solved.includes(i-1);return <button key={t} disabled={!can} onClick={()=>setOpen(i)} className={`!rounded-xl !text-left py-3 ${got?"!border-[#82CFC3] bg-[#82CFC3]/10":""}`}><span className="text-2xl mr-2">{can?e:"🔒"}</span>Exhibit {"ABCD"[i]}: {t}<small className="block">{got?"Evidence collected ✓":can?"Ready to investigate":"Locked"}</small></button>})}</div>
+  <button className={`mt-4 ${solved.length===4?"main":""}`} onClick={next}>{solved.length===4?"Analyse our similarities":"Skip the evidence"}</button></>}
+>>>>>>> 8ffa19c6f9f5686da9f23b6389d172012858c5b7
  {p===2&&<><Robot say={seen.length===3?"Compatibility anomalies detected. An arranged marriage that feels like it arranged itself.":"Activate each scanner, Madam."} mood={seen.length===3?"shocked":"scan"}/>
   <div className="grid gap-3">{scans.map(([t,r],i)=><button key={t} className="relative overflow-hidden !rounded-xl py-3" onClick={()=>{pop();if(!seen.includes(i))setSeen([...seen,i])}}><b>{t}</b>{seen.includes(i)&&<><motion.i aria-hidden className="absolute inset-y-0 w-1 bg-[#82CFC3]" initial={{left:"0%"}} animate={{left:"100%",opacity:0}} transition={{duration:1}}/><small className="block">{r}</small></>}</button>)}</div>
   <button className="main mt-4" onClick={next}>Interrogate the suspect</button></>}
