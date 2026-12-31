@@ -1,0 +1,2 @@
+const d=Array.from({length:110},(_,i)=>{const a=i*.17,r=1+i*.17;return `${i?"L":"M"}${(24+Math.cos(a)*r).toFixed(1)} ${(24+Math.sin(a)*r).toFixed(1)}`}).join("");
+export default function Chakli({size=32}:{size?:number}){return <svg width={size} height={size} viewBox="0 0 48 48" fill="none" strokeLinecap="round" aria-hidden className="inline-block"><path d={d} stroke="#c9791f" strokeWidth="5"/><path d={d} stroke="#f2b455" strokeWidth="2" strokeDasharray="1 3"/></svg>}
